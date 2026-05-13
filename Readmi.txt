@@ -1,0 +1,72 @@
+# Customer Purchase Prediction using Machine Learning
+
+## Overview
+This project focuses on predicting whether a customer is likely to purchase a product based on demographic information, browsing behavior, purchasing history, and marketing engagement data.
+
+The model was developed using **Machine Learning Classification techniques** with **Logistic Regression** as the primary algorithm.
+
+---
+
+## Problem Statement
+Businesses often struggle to identify potential customers who are more likely to make a purchase. This project aims to solve that problem by building a predictive model that analyzes customer behavior and predicts purchase intent.
+
+The prediction system can help businesses:
+- Improve targeted marketing campaigns
+- Increase conversion rates
+- Understand customer behavior
+- Reduce unnecessary advertising costs
+
+---
+
+## Dataset Information
+
+The dataset contains customer-related information such as:
+
+| Feature | Description |
+|---|---|
+| Age | Customer age |
+| Gender | Male/Female |
+| Monthly_Income | Customer monthly income |
+| Website_Visits | Number of website visits |
+| Time_Spent_Minutes | Time spent on website |
+| Discount_Availed | Whether discount was used |
+| Previous_Purchases | Number of previous purchases |
+| Marketing_Emails_Clicked | Marketing email interactions |
+| Region | Customer region |
+| Product_Category | Product category viewed |
+| Purchase | Target variable |
+| Amount_Spent | Purchase amount |
+
+---
+
+## Data Preprocessing
+
+Several preprocessing techniques were applied before model training.
+
+### Label Encoding
+The following categorical columns were converted into numerical format using `LabelEncoder`:
+- Gender
+- Discount_Availed
+- Purchase
+
+### One-Hot Encoding
+The following multi-category columns were transformed using One-Hot Encoding:
+- Region
+- Product_Category
+
+### Feature Selection
+The following columns were removed:
+- `Purchase` → Target column
+- `Amount_Spent` → Removed to prevent data leakage
+
+Final input features were stored in `X`, while the target variable was stored in `y`.
+
+---
+
+## Train-Test Split
+The dataset was divided into:
+- **80% Training Data**
+- **20% Testing Data**
+
+```python
+train_test_split(test_size=0.2, random_state=42)
